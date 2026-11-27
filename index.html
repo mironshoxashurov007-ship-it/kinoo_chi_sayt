@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0f">
+  <meta name="description" content="Sevimli filmlaringizni toping va tomosha qiling.">
+  <title>Kadr — kino olami</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="polish.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Kadr bosh sahifa"><span class="brand-mark">K</span><span>KADR<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Asosiy menyu"><a class="active" href="#top">Bosh sahifa</a><a href="#movies">Kinolar</a><a href="#about">Biz haqimizda</a></nav>
+    <button class="search-toggle" id="searchToggle" aria-label="Qidiruvni ochish">⌕</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Kadr kino sayti">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> KADR KINO MAYDONI</div>
+        <h1>Har bir kadrda<br><span>bir olam.</span></h1>
+        <p>Bot katalogidagi kinolarni toping. Film kodini ko‘ring va bir bosishda Telegram botga o‘ting.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#movies"><span>▶</span> Kinolarni ko‘rish</a><a class="button button-ghost" href="#about">Batafsil <span>↗</span></a></div>
+        <div class="hero-note"><span class="note-line"></span> KINO TANLANG · KODINI OLING · BOTDA DAVOM ETING</div>
+      </div>
+    </section>
+
+    <section class="catalog section-wrap" id="movies">
+      <div class="section-heading"><div><div class="eyebrow muted">BOT KATALOGI</div><h2>Kinoni <span>tanlang.</span></h2><p class="section-intro">Kodni saqlab qo‘ying yoki film kartasini bosing — bot uni sizga yuboradi.</p></div><label class="search-box" id="searchBox"><span>⌕</span><input id="searchInput" type="search" placeholder="Film nomi yoki kodi..." aria-label="Film nomi yoki kodini qidirish"><kbd>⌘ K</kbd></label></div>
+      <div class="toolbar"><div class="filters" id="filters" aria-label="Janr bo‘yicha filtrlash"></div><span class="result-count" id="resultCount" aria-live="polite">Katalog yuklanmoqda…</span></div>
+      <div class="movie-grid" id="movieGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3 id="emptyTitle">Hozircha kino yo‘q</h3><p id="emptyText">Kinolar bot orqali katalogga qo‘shilgach, shu yerda paydo bo‘ladi.</p></div>
+    </section>
+
+    <section class="about section-wrap" id="about"><div class="about-icon">✦</div><div><div class="eyebrow muted">QANDAY ISHLAYDI?</div><h2>Filmni toping.<br><span>Kodni olib, botda oling.</span></h2><p>Har bir kinoning o‘z kodi bor. Kartani bosganingizda Telegram bot ochilib, shu kod bo‘yicha filmni yuboradi.</p></div><a href="#movies" class="text-link">Katalogga o‘tish <span>↗</span></a></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">K</span><span>KADR<span class="brand-dot">.</span></span></a><p>© <span id="year"></span> Kadr. Kino ixlosmandlari uchun.</p><a href="admin.html" class="to-top">Katalogni boshqarish ↗</a></footer>
+
+  <dialog id="movieDialog" class="movie-dialog"><button class="dialog-close" id="dialogClose" aria-label="Yopish">×</button><div id="playerMount" class="player-mount"></div><div class="dialog-info"><div class="eyebrow muted" id="dialogMeta"></div><h2 id="dialogTitle"></h2><p id="dialogDescription"></p><a id="dialogLink" class="button button-primary" target="_blank" rel="noopener noreferrer">Tomosha qilish ↗</a></div></dialog>
+</body>
+</html>

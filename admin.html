@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0f">
+  <title>Katalog boshqaruvi — Kadr</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="topbar admin-topbar"><a class="brand" href="index.html"><span class="brand-mark">K</span><span>KADR<span class="brand-dot">.</span></span></a><a class="back-link" href="index.html">← Saytga qaytish</a></header>
+  <main class="admin-main">
+    <div class="admin-heading"><div><div class="eyebrow">KATALOG BOSHQARUVI</div><h1>Kinolar</h1><p>Film qo‘shing, tahrirlang yoki katalogdan olib tashlang.</p></div><div class="admin-count" id="adminCount">— ta film</div></div>
+    <div class="admin-notice"><span>ⓘ</span><p>Bu GitHub Pages uchun statik boshqaruv paneli. O‘zgarishlar avval shu brauzerda saqlanadi. Saytga chiqarish uchun <b>JSON’ni yuklab olish</b>, `movies.json` faylini almashtirish va GitHub’ga yuklash kerak. Panelga ochiq manzildan istalgan kishi kirishi mumkin.</p></div>
+    <div class="admin-layout">
+      <section class="admin-card form-card"><div class="card-heading"><div><span class="eyebrow muted">FILM MA’LUMOTI</span><h2 id="formTitle">Yangi film</h2></div><button type="button" class="reset-form" id="resetForm">Tozalash</button></div>
+        <form id="movieForm">
+          <input type="hidden" id="editIndex" value="">
+          <label>Film nomi<input id="title" required maxlength="100" placeholder="Masalan: Yulduzli tun"></label>
+          <div class="form-row"><label>Yili<input id="year" type="number" required min="1888" max="2100" value="2025"></label><label>Janri<input id="genre" required maxlength="35" placeholder="Drama"></label></div>
+          <div class="form-row"><label>Reyting<input id="rating" type="number" required min="0" max="10" step="0.1" value="8.0"></label><label>Davomiyligi<input id="duration" required maxlength="30" placeholder="1 soat 45 daqiqa"></label></div>
+          <label>Poster rasmi URL manzili<input id="poster" type="url" required placeholder="https://...jpg"></label>
+          <label>Tomosha havolasi <span class="optional">(ixtiyoriy)</span><input id="watchUrl" type="url" placeholder="MP4, YouTube yoki Vimeo havolasi"></label>
+          <label>Qisqacha ta’rif<textarea id="description" rows="4" required maxlength="400" placeholder="Film haqida qisqacha yozing..."></textarea></label>
+          <button class="button button-primary submit-button" id="submitButton" type="submit">＋ Filmni qo‘shish</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </section>
+      <section class="admin-card list-card"><div class="card-heading"><div><span class="eyebrow muted">SAYT KATALOGI</span><h2>Film ro‘yxati</h2></div><div class="list-actions"><label class="import-button" for="importFile">JSON yuklash</label><input type="file" id="importFile" accept="application/json,.json" hidden><button class="button button-primary export-button" id="exportButton" type="button">↓ JSON’ni yuklab olish</button></div></div>
+        <div class="movie-list" id="movieList"></div>
+        <div class="list-empty" id="listEmpty" hidden>Hozircha film yo‘q. Chap tomondagi shakl orqali film qo‘shing.</div>
+      </section>
+    </div>
+  </main>
+  <footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">K</span><span>KADR<span class="brand-dot">.</span></span></a><p>Katalog boshqaruvi</p><a href="index.html" class="to-top">Saytni ko‘rish ↗</a></footer>
+</body>
+</html>
